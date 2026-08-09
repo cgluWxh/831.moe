@@ -58,10 +58,6 @@ export default function Printer({ onClick }) {
           <meshToonMaterial color={DARK} gradientMap={grad} />
         </mesh>
       ))}
-      <mesh position={[0, 2.95, 2.5]} rotation={[0, 0, Math.PI / 2]}>
-        <cylinderGeometry args={[0.5, 0.5, PAPER_W - 0.4, 16]} />
-        <meshToonMaterial color={METAL} gradientMap={grad} />
-      </mesh>
 
       {[-1.7, 1.7].map((x) => (
         <mesh key={x} position={[x, 1.0, 4.78]} scale={[1, 1.25, 0.5]}>
