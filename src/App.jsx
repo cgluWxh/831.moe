@@ -1,9 +1,15 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Stage from './components/Stage'
 import { preparePrint, preloadPrintAssets, printedLengthFor, setPrintTarget } from './live'
 
 const AUDIO_URL = '/831.m4a'
 const LYRICS_URL = '/lyrics.json'
+
+function isSafari() {
+  const ua = navigator.userAgent
+  return /Safari/i.test(ua)
+    && !/(Chrome|CriOS|Chromium|Edg|EdgiOS|OPR|FxiOS|Android)/i.test(ua)
+}
 
 function prepareLyrics(entries) {
   const groups = []
@@ -25,6 +31,7 @@ function prepareLyrics(entries) {
 }
 
 export default function App() {
+  const [showPlaybackHint, setShowPlaybackHint] = useState(true)
   const audioRef = useRef(null)
   const groupsRef = useRef([])
   const nextGroupRef = useRef(0)
@@ -47,6 +54,7 @@ export default function App() {
       await audio.play()
     } catch {
       playbackRef.current = 'waiting'
+      setShowPlaybackHint(true)
     }
   }, [])
 
@@ -81,15 +89,24 @@ export default function App() {
 
     const startClock = () => {
       playbackRef.current = 'playing'
+      setShowPlaybackHint(false)
       cancelAnimationFrame(frameRef.current)
       seekTo(audioRef.current?.currentTime * 1000 || 0)
       tick()
     }
 
-    const stopClock = () => cancelAnimationFrame(frameRef.current)
+    const stopClock = () => {
+      cancelAnimationFrame(frameRef.current)
+      const audio = audioRef.current
+      if (audio && !audio.ended && playbackRef.current !== 'loading') {
+        playbackRef.current = 'waiting'
+        setShowPlaybackHint(true)
+      }
+    }
     const handleEnded = () => {
       stopClock()
       playbackRef.current = 'ended'
+      setShowPlaybackHint(false)
     }
     const handleSeeking = () => seekTo(audioRef.current?.currentTime * 1000 || 0)
 
@@ -110,10 +127,18 @@ export default function App() {
         preparePrint(renderedText)
         if (audioRef.current?.paused === false) seekTo(audioRef.current.currentTime * 1000)
 
-        try {
-          await audioRef.current?.play()
-        } catch {
-          if (!cancelled) playbackRef.current = 'waiting'
+        if (isSafari()) {
+          playbackRef.current = 'waiting'
+          setShowPlaybackHint(true)
+        } else {
+          try {
+            await audioRef.current?.play()
+          } catch {
+            if (!cancelled) {
+              playbackRef.current = 'waiting'
+              setShowPlaybackHint(true)
+            }
+          }
         }
       } catch (error) {
         console.error(error)
@@ -142,6 +167,11 @@ export default function App() {
     <main className="app">
       <Stage onPrinterClick={handlePrinterClick} />
       <footer className="site-info">
+        {showPlaybackHint && (
+          <>
+            <span>Click the printer if autoplay is not working.</span><br />
+          </>
+        )}
         <a href="https://www.bilibili.com/video/BV1nx411K7Gu/" target="_blank" rel="noreferrer">Source</a>
         &nbsp;|&nbsp;
         <a href="/legacy/" target="_blank" rel="noreferrer">Legacy</a>
