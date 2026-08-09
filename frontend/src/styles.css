@@ -1,0 +1,55 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #edfafa;
+}
+
+.app {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.app canvas {
+  display: block;
+}
+
+.audio-player {
+  display: none;
+}
+
+.site-info {
+  position: absolute;
+  z-index: 2;
+  bottom: 12px;
+  left: 50%;
+  width: calc(100% - 24px);
+  transform: translateX(-50%);
+  color: #6b6b6b;
+  font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.site-info a {
+  color: inherit;
+  text-decoration-color: rgb(57 197 187 / 62%);
+  text-underline-offset: 2px;
+}
+
+.site-info a:hover {
+  color: #b30074;
+}
+
+::selection {
+  color: #fff;
+  background: #b30074;
+}
