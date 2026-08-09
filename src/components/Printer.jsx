@@ -36,7 +36,12 @@ export default function Printer({ onClick }) {
         onClick?.()
       }}
     >
-      <RoundedBox args={[w, h, d]} radius={0.9} smoothness={4} scale={1.035}>
+      <RoundedBox
+        args={[w, h, d]}
+        radius={0.9}
+        smoothness={4}
+        scale={[1.035, 1, 1.035]}
+      >
         <meshBasicMaterial color={EDGE} side={1} />
       </RoundedBox>
       <RoundedBox args={[w, h, d]} radius={0.9} smoothness={4}>
