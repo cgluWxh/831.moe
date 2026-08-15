@@ -6,7 +6,7 @@ import { integrate } from '../lib/curve'
 import { gradientMap } from '../lib/toon'
 import { live, advance } from '../live'
 
-export default function Strip() {
+export default function Strip({ yaw = 0 }) {
   const geometry = useMemo(() => makeRibbon(900), [])
   const gradient = useMemo(() => gradientMap(0.8, 3), [])
   const group = useRef()
@@ -34,12 +34,23 @@ export default function Strip() {
   })
 
   return (
-    <group ref={group} position={live.scene.slotWorld}>
+    <group ref={group} position={live.scene.slotWorld} rotation={[0, yaw, 0]}>
       <mesh ref={front} geometry={geometry} renderOrder={2}>
-        <meshToonMaterial gradientMap={gradient} side={THREE.FrontSide} />
+        <meshToonMaterial
+          gradientMap={gradient}
+          side={THREE.FrontSide}
+          transparent
+          depthWrite
+        />
       </mesh>
       <mesh geometry={geometry} renderOrder={2}>
-        <meshToonMaterial color="#f5ffff" gradientMap={gradient} side={THREE.BackSide} />
+        <meshToonMaterial
+          color="#f5ffff"
+          gradientMap={gradient}
+          side={THREE.BackSide}
+          transparent
+          depthWrite
+        />
       </mesh>
     </group>
   )

@@ -18,6 +18,7 @@ function PrinterLayer({ texture, z, renderOrder }) {
         map={texture}
         transparent
         alphaTest={0.01}
+        depthTest={false}
         depthWrite={false}
         toneMapped={false}
       />
