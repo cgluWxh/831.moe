@@ -191,7 +191,7 @@ function dither(ctx, h) {
       // 不在浅色纸面上生成规则网点，否则纹理缩小时会形成摩尔纹。
       // 抖动只负责字形及其抗锯齿边缘，纸面本身保持连续色调。
       const on = lum < 0.92 && lum < BAYER[(y & 7) * 8 + (x & 7)] - bias
-      d[i] = on ? 22 : 247; d[i + 1] = on ? 22 : 244; d[i + 2] = on ? 27 : 236
+      d[i] = on ? 22 : 245; d[i + 1] = on ? 22 : 255; d[i + 2] = on ? 27 : 255
     }
   }
   ctx.putImageData(img, 0, 0)

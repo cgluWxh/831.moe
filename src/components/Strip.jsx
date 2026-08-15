@@ -3,12 +3,10 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { makeRibbon, updateRibbon } from '../lib/ribbon'
 import { integrate } from '../lib/curve'
-import { gradientMap } from '../lib/toon'
 import { live, advance } from '../live'
 
 export default function Strip({ yaw = 0 }) {
   const geometry = useMemo(() => makeRibbon(900), [])
-  const gradient = useMemo(() => gradientMap(0.8, 3), [])
   const group = useRef()
   const front = useRef()
   const curveCache = useRef({})
@@ -36,20 +34,20 @@ export default function Strip({ yaw = 0 }) {
   return (
     <group ref={group} position={live.scene.slotWorld} rotation={[0, yaw, 0]}>
       <mesh ref={front} geometry={geometry} renderOrder={2}>
-        <meshToonMaterial
-          gradientMap={gradient}
+        <meshBasicMaterial
           side={THREE.FrontSide}
           transparent
           depthWrite
+          toneMapped={false}
         />
       </mesh>
       <mesh geometry={geometry} renderOrder={2}>
-        <meshToonMaterial
+        <meshBasicMaterial
           color="#f5ffff"
-          gradientMap={gradient}
           side={THREE.BackSide}
           transparent
           depthWrite
+          toneMapped={false}
         />
       </mesh>
     </group>
