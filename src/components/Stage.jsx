@@ -3,14 +3,13 @@ import { useRef } from 'react'
 import * as THREE from 'three'
 import Printer from './Printer'
 import Strip from './Strip'
-import { FRAME_H, FRAME_W, LOOK_AT, SLOT_OFFSET } from '../lib/config'
+import { FRAME_H, FRAME_W, LOOK_AT, PRINTER_IMAGE_SIZE, SLOT_OFFSET } from '../lib/config'
 import { live } from '../live'
 
-const PRINTER_WIDTH_RATIO = 0.84
-const MAX_PRINTER_WIDTH_PX = 560
+const PRINTER_WIDTH_RATIO = 0.84 * 1.2
+const MAX_PRINTER_WIDTH_PX = 560 * 1.2
 const BOTTOM_PADDING_PX = 58
 const PAPER_TOP_PADDING_PX = 18
-const PRINTER_BOTTOM_OFFSET = 4.05
 const CURL_APEX_RISE = 3.142
 const CURL_APEX_DEPTH = -1.778
 const CAMERA_YAW = THREE.MathUtils.degToRad(3)
@@ -43,10 +42,11 @@ function Rig() {
 
     const wantedWidthPx = Math.min(size.width * PRINTER_WIDTH_RATIO, MAX_PRINTER_WIDTH_PX)
     const projectedPrinterWidth = (scale) => {
+      const halfWidth = PRINTER_IMAGE_SIZE[0] / 2
+      const halfHeight = PRINTER_IMAGE_SIZE[1] / 2
       const samples = [
-        [-7, -4], [7, -4], [-7, 1], [7, 1],
-        [-6.21, -4.916], [6.21, -4.916], [-6.21, 4.916], [6.21, 4.916],
-        [-6.25, -4.7], [6.25, -4.7], [-6.25, 0.7], [6.25, 0.7],
+        [-halfWidth, -halfHeight], [halfWidth, -halfHeight],
+        [-halfWidth, halfHeight], [halfWidth, halfHeight],
       ]
       let minX = Infinity
       let maxX = -Infinity
@@ -69,16 +69,16 @@ function Rig() {
     }
     const scale = (low + high) / 2
 
-    // 用最靠近相机的承板底角校准真实的 25px 底部间距。
+    // 用图片底边校准真实的底部间距。
     const bottomNdc = -1 + BOTTOM_PADDING_PX * 2 / Math.max(1, size.height)
     const bottomDepth = distance
-      - sinYaw * 7 * scale
-      - cosYaw * ((6 + scale) - LOOK_AT[2])
+      - sinYaw * PRINTER_IMAGE_SIZE[0] / 2 * scale
+      - cosYaw * (6 - LOOK_AT[2])
     const printerBottomY = LOOK_AT[1] + bottomNdc * tan * bottomDepth
 
     live.scene.scale = scale
     live.scene.printerPos[0] = LOOK_AT[0]
-    live.scene.printerPos[1] = printerBottomY + PRINTER_BOTTOM_OFFSET * scale
+    live.scene.printerPos[1] = printerBottomY + PRINTER_IMAGE_SIZE[1] / 2 * scale
     live.scene.printerPos[2] = 6
     live.scene.slotWorld[0] = live.scene.printerPos[0] + SLOT_OFFSET[0] * scale
     live.scene.slotWorld[1] = live.scene.printerPos[1] + SLOT_OFFSET[1] * scale

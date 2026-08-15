@@ -35,10 +35,10 @@ export default function Strip() {
 
   return (
     <group ref={group} position={live.scene.slotWorld}>
-      <mesh ref={front} geometry={geometry}>
+      <mesh ref={front} geometry={geometry} renderOrder={2}>
         <meshToonMaterial gradientMap={gradient} side={THREE.FrontSide} />
       </mesh>
-      <mesh geometry={geometry}>
+      <mesh geometry={geometry} renderOrder={2}>
         <meshToonMaterial color="#f5ffff" gradientMap={gradient} side={THREE.BackSide} />
       </mesh>
     </group>

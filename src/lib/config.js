@@ -33,8 +33,11 @@ export const STEPS_PER_SEC = 40
 // 纸从机身顶部向上吐。向上送纸时前缘在顶端,
 // 印出来的字方向就是正的 —— 真机咕咕机也是从上边出纸。
 export const PRINTER_POS = [-13, -8.5, 6.0]
-export const PRINTER_SIZE = [12, 7, 9.5]
-export const SLOT_OFFSET = [0, 3.5, 2.5]
+// 前后两张透明 PNG 共用同一画布，按左上角天然对齐。宽度沿用旧 3D
+// 打印机包含外轮廓后的约 14cm，高度按图片 522:275 的比例计算。
+export const PRINTER_IMAGE_SIZE = [14, 14 * 275 / 522]
+// 纸片位于 back/front 两层之间；起点略低于角色头顶，让纸有一截伸进机身。
+export const SLOT_OFFSET = [0, PRINTER_IMAGE_SIZE[1] / 2 - 0.9, 0]
 // 出纸口世界坐标。以后换成 Blender 模型时改成读取名为 PaperSlot 的空节点。
 export const SLOT_WORLD = [
   PRINTER_POS[0] + SLOT_OFFSET[0],
