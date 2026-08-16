@@ -169,15 +169,16 @@ export default function App() {
       <footer className="site-info">
         {showPlaybackHint && (
           <>
-            <span>Click the printer if autoplay is not working.</span><br />
+            <span>Pat miku if autoplay is not working.</span><br />
           </>
         )}
-        <a href="https://www.bilibili.com/video/BV1nx411K7Gu/" target="_blank" rel="noreferrer">Source</a>
+        <a href="https://www.bilibili.com/video/BV1nx411K7Gu/" target="_blank" rel="noreferrer">Video Source</a>
         &nbsp;|&nbsp;
         <a href="/legacy/" target="_blank" rel="noreferrer">Legacy</a>
         <span>. Site by </span>
-        <a href="https://www.bilibiili.com/" target="_blank" rel="noreferrer">cgluWxh</a>
-        <span>. </span>
+        <span>cgluWxh</span>
+        &nbsp;&amp;&nbsp;
+        <span>bitbf. </span>
         <a href="https://icp.gov.moe/?keyword=20253039" target="_blank" rel="noreferrer">萌ICP备20253039号</a>
       </footer>
       <audio

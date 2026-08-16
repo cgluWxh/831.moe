@@ -8,7 +8,7 @@ import { live } from '../live'
 
 const PRINTER_WIDTH_RATIO = 0.84 * 1.2
 const MAX_PRINTER_WIDTH_PX = 560 * 1.2
-const BOTTOM_PADDING_PX = 36
+const BOTTOM_PADDING_PX = 45
 const PAPER_TOP_PADDING_PX = 18
 const CURL_APEX_RISE = 3.142
 const CURL_APEX_DEPTH = -1.778
@@ -104,9 +104,9 @@ export default function Stage({ onPrinterClick }) {
       <color attach="background" args={['#edfafa']} />
       <Rig />
 
-      <hemisphereLight args={['#f4ffff', '#919191', 0.85]} />
+      <hemisphereLight args={['#ffffff', '#ffffff', 0.85]} />
       <directionalLight position={[-16, 26, 34]} intensity={1.5} />
-      <directionalLight position={[22, 6, 20]} intensity={0.35} color="#66D6FF" />
+      <directionalLight position={[22, 6, 20]} intensity={0.35} color="#ffffff" />
 
       <Printer onClick={onPrinterClick} />
       <Strip yaw={PAPER_YAW} />
